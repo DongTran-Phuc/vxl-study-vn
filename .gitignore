@@ -1,0 +1,4 @@
+*.docx
+.netlify
+.DS_Store
+Thumbs.db

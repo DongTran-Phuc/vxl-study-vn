@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Lý Thuyết Vi Xử Lý — x86 (Giải thích C++)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="web/styles.css" />
+</head>
+<body>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-box">
+        <span class="brand-eyebrow">Kỹ thuật Vi xử lý</span>
+        <h1 class="brand-title">Học Lý Thuyết &amp; Assembly qua C++</h1>
+        <p class="brand-sub">65 câu hỏi chia theo 4 chương • Giao diện Đen – Trắng – Đỏ nhung</p>
+      </div>
+
+      <div class="sidebar-section-label">Danh sách chương</div>
+      <nav class="chapter-list" id="chapterList" aria-label="Danh sách các chương"></nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="btn btn-velvet" id="openCheatsheetBtn">
+          Từ điển Assembly ↔ C++ cho người mới
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar" id="topbar">
+        <div class="topbar-head">
+          <div class="topbar-title-wrap">
+            <button type="button" class="btn btn-sm mobile-menu-btn" id="mobileMenuBtn">☰ Chương</button>
+            <div class="topbar-title-text">
+              <h2 class="current-chapter-title" id="currentChapterTitle">Đang tải...</h2>
+              <p class="current-chapter-sub" id="currentChapterSub"></p>
+            </div>
+          </div>
+          <div class="topbar-head-right">
+            <span class="stat-pill compact-stat" id="compactStatPill">Đúng 0/0</span>
+            <button type="button" class="btn btn-sm btn-velvet topbar-toggle-btn" id="toggleTopbarBtn" aria-expanded="true" aria-controls="topbarCollapsible">
+              ▲ Thu gọn
+            </button>
+          </div>
+        </div>
+
+        <div class="topbar-collapsible" id="topbarCollapsible">
+          <div class="stats-strip" id="statsStrip"></div>
+
+          <div class="toolbar">
+            <div class="mode-tabs" role="tablist" aria-label="Chế độ học">
+              <button type="button" class="mode-tab active" data-mode="learn">Học hiểu</button>
+              <button type="button" class="mode-tab" data-mode="quiz">Luyện trắc nghiệm</button>
+              <button type="button" class="mode-tab" data-mode="flashcard">Flashcard</button>
+            </div>
+
+            <div class="toolbar-controls">
+              <input type="search" class="search-input" id="searchInput" placeholder="Tìm lệnh, thanh ghi, từ khóa..." />
+              <select class="filter-select" id="filterSelect" aria-label="Lọc câu hỏi">
+                <option value="all">Tất cả câu hỏi</option>
+                <option value="unanswered">Chưa trả lời</option>
+                <option value="wrong">Trả lời sai</option>
+                <option value="starred">Đã đánh dấu sao (★)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="content-wrap" id="contentWrap"></section>
+    </main>
+  </div>
+
+  <!-- Modal Sổ tay Assembly <-> C++ -->
+  <div class="modal-backdrop" id="cheatsheetModal" role="dialog" aria-modal="true" aria-labelledby="cheatsheetModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="cheatsheetModalTitle">Từ điển Assembly ↔ C++ cho người mới bắt đầu</h2>
+        <button type="button" class="btn btn-sm btn-velvet" id="closeCheatsheetBtn">Đóng ✕</button>
+      </div>
+      <div class="modal-body" id="cheatsheetBody"></div>
+    </div>
+  </div>
+
+  <!-- Dữ liệu các chương & sổ tay (tương thích hoàn toàn với file:// và http://) -->
+  <script src="web/cheatsheet.js"></script>
+  <script src="web/data/chapter1.js"></script>
+  <script src="web/data/chapter2.js"></script>
+  <script src="web/data/chapter3.js"></script>
+  <script src="web/data/chapter4.js"></script>
+  <script src="web/app.js"></script>
+</body>
+</html>
